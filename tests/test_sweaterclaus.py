@@ -71,6 +71,13 @@ class SweaterClausTests(unittest.TestCase):
             self.assertEqual(len(recent), 1)
             self.assertEqual(recent[0]["repo"], "superfly/flyctl")
 
+    def test_audio_filename_regex_allows_roast_and_confess_prefixes(self):
+        import re
+        pat = r"^[a-z0-9_-]{6,64}\.mp3$"
+        self.assertRegex("roast_ef32b90cc66a.mp3", pat)
+        self.assertRegex("confess_64b7ffbf86ad.mp3", pat)
+        self.assertNotRegex("../etc/passwd.mp3", pat)
+
 
 if __name__ == "__main__":
     unittest.main()

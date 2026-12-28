@@ -733,6 +733,10 @@ class SweaterClausHandler(BaseHTTPRequestHandler):
             self.send_bytes(200, html_path.read_bytes(), "text/html; charset=utf-8")
             return
 
+        if path == "/favicon.ico":
+            self.send_bytes(204, b"", "image/x-icon")
+            return
+
         if path == "/health":
             self.send_json(200, {"ok": True, "agent": "SweaterClaus 9000", "visitors": get_visitors()})
             return
@@ -807,7 +811,7 @@ class SweaterClausHandler(BaseHTTPRequestHandler):
 
         if path.startswith("/api/audio/") and path.endswith(".mp3"):
             fname = os.path.basename(path)
-            if not re.match(r"^[a-f0-9_-]{6,64}\.mp3$", fname):
+            if not re.match(r"^[a-z0-9_-]{6,64}\.mp3$", fname):
                 self.send_json(400, {"error": "Invalid audio filename"})
                 return
             fpath = AUDIO_DIR / fname
